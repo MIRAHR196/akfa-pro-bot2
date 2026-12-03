@@ -1,6 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from database import Base, engine
+from fastapi import FastAPI
+import models
 
+# Bazada jadvallarni avtomatik yaratish
+Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Akfa Pro API", description="Deraza va eshiklar narxini hisoblovchi backend")
 
 # 1. Mijoz yuboradigan ma'lumotlar shabloni (Validatsiya)
